@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Seasons</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -15,38 +12,20 @@
         }
 
         :root {
-            /* Base colors */
-            --bg: #faf8f5;
-            --surface: #ffffff;
-            --text: #2b2520;
-            --text-light: #6b6560;
-            --border: #e8e3dc;
-            
-            /* Season colors (muted, earthy) */
-            --growth: #7a9b6f;
-            --momentum: #d4935c;
-            --overload: #c85c5c;
-            --stagnation: #8b8680;
-            --recovery: #6b98b4;
-            --reflection: #9b7fb8;
-            --neutral: #a09a92;
-            --calibration: #c4bfb8;
-            
-            /* UI elements */
-            --accent: #5a7c65;
-            --accent-light: rgba(90, 124, 101, 0.1);
-            
-            /* Typography */
-            --font-serif: 'Newsreader', serif;
-            --font-mono: 'IBM Plex Mono', monospace;
+            --bg: #ffffff;
+            --surface: #f5f5f5;
+            --text: #000000;
+            --text-light: #666666;
+            --border: #cccccc;
+            --accent: #000000;
+            --accent-light: #e8e8e8;
         }
 
         body {
-            font-family: var(--font-serif);
+            font-family: Calibri, 'Segoe UI', Tahoma, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
             padding-bottom: 80px;
         }
 
@@ -59,12 +38,6 @@
         h1 { font-size: 2rem; margin-bottom: 0.5rem; }
         h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
         h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
-
-        .mono {
-            font-family: var(--font-mono);
-            font-size: 0.875rem;
-            letter-spacing: 0.02em;
-        }
 
         .muted {
             color: var(--text-light);
@@ -96,7 +69,7 @@
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
         }
@@ -107,103 +80,7 @@
             letter-spacing: 0.08em;
             color: var(--text-light);
             margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        /* SEASON DISPLAY */
-        .season-badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 1rem;
-            text-transform: capitalize;
-            margin-bottom: 0.5rem;
-        }
-
-        .season-badge.growth { background: var(--growth); color: white; }
-        .season-badge.momentum { background: var(--momentum); color: white; }
-        .season-badge.overload { background: var(--overload); color: white; }
-        .season-badge.stagnation { background: var(--stagnation); color: white; }
-        .season-badge.recovery { background: var(--recovery); color: white; }
-        .season-badge.reflection { background: var(--reflection); color: white; }
-        .season-badge.neutral { background: var(--neutral); color: white; }
-        .season-badge.calibration { background: var(--calibration); color: var(--text); }
-        .season-badge.pending { background: var(--accent-light); color: var(--accent); border: 2px dashed var(--accent); }
-
-        /* WEEK STRIP */
-        .week-strip {
-            display: flex;
-            gap: 0.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .day-segment {
-            flex: 1;
-            height: 48px;
-            border-radius: 6px;
-            background: var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .day-segment.filled {
-            background: var(--accent);
-        }
-
-        .day-segment.filled::after {
-            content: attr(data-day);
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        /* MOOD BAND */
-        .mood-band {
-            display: flex;
-            gap: 4px;
-            margin-top: 1rem;
-            height: 32px;
-            align-items: flex-end;
-        }
-
-        .mood-bar {
-            flex: 1;
-            background: var(--accent-light);
-            border-radius: 4px 4px 0 0;
-            min-height: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .mood-bar.filled {
-            background: var(--accent);
-        }
-
-        /* OVERLAY INDICATORS */
-        .overlays {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .overlay-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-
-        .overlay-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: currentColor;
+            font-weight: 600;
         }
 
         /* CHECK-IN FORM */
@@ -213,8 +90,8 @@
 
         .checkin-section label {
             display: block;
-            font-size: 0.9375rem;
-            font-weight: 500;
+            font-size: 1rem;
+            font-weight: 600;
             margin-bottom: 0.75rem;
             color: var(--text);
         }
@@ -229,9 +106,9 @@
             flex: 1;
             min-width: 80px;
             padding: 0.875rem 1rem;
-            background: var(--surface);
+            background: var(--bg);
             border: 2px solid var(--border);
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 0.9375rem;
             font-family: inherit;
             color: var(--text);
@@ -249,56 +126,41 @@
             border-color: var(--accent);
             background: var(--accent);
             color: white;
-            font-weight: 500;
+            font-weight: 600;
         }
 
-        /* Mood scale (1-7) */
-        .mood-scale {
+        /* Gratitude scale (1-10) */
+        .gratitude-scale {
             display: flex;
             gap: 0.375rem;
         }
 
-        .mood-scale .option-btn {
+        .gratitude-scale .option-btn {
             flex: 1;
             min-width: 40px;
             padding: 0.75rem 0.5rem;
         }
 
-        /* Emotion tags */
-        .emotion-tags {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-        }
-
-        .emotion-tags .option-btn {
-            min-width: auto;
-        }
-
         /* Text input */
-        textarea {
+        textarea, input[type="text"] {
             width: 100%;
             padding: 0.875rem;
             border: 2px solid var(--border);
-            border-radius: 8px;
+            border-radius: 6px;
             font-family: inherit;
             font-size: 0.9375rem;
-            resize: vertical;
-            min-height: 100px;
-            background: var(--surface);
+            background: var(--bg);
             color: var(--text);
         }
 
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent);
+        textarea {
+            resize: vertical;
+            min-height: 100px;
         }
 
-        .char-count {
-            text-align: right;
-            font-size: 0.8125rem;
-            color: var(--text-light);
-            margin-top: 0.25rem;
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent);
         }
 
         /* BUTTONS */
@@ -309,16 +171,16 @@
             background: var(--accent);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 600;
             font-family: inherit;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .btn:hover {
-            background: #4a6b54;
+            opacity: 0.85;
             transform: translateY(-1px);
         }
 
@@ -327,7 +189,7 @@
         }
 
         .btn-secondary {
-            background: var(--surface);
+            background: var(--bg);
             color: var(--accent);
             border: 2px solid var(--accent);
         }
@@ -337,44 +199,8 @@
         }
 
         .btn-danger {
-            background: var(--overload);
+            background: #d32f2f;
             color: white;
-        }
-
-        /* POST-SUBMIT MESSAGE */
-        .post-submit-message {
-            background: var(--accent-light);
-            border-left: 4px solid var(--accent);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 2rem 0;
-            font-style: italic;
-            color: var(--text);
-        }
-
-        /* MONTH GRID */
-        .month-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 0.375rem;
-            margin-top: 1rem;
-        }
-
-        .month-day {
-            aspect-ratio: 1;
-            border-radius: 6px;
-            background: var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            color: var(--text-light);
-        }
-
-        .month-day.filled {
-            background: var(--accent);
-            color: white;
-            font-weight: 500;
         }
 
         /* STATS */
@@ -395,7 +221,7 @@
         }
 
         .stat-value {
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.9375rem;
         }
 
@@ -405,8 +231,8 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: var(--surface);
-            border-top: 1px solid var(--border);
+            background: var(--bg);
+            border-top: 2px solid var(--border);
             display: flex;
             justify-content: space-around;
             padding: 0.5rem 0;
@@ -453,7 +279,7 @@
                 justify-content: flex-start;
                 padding: 2rem 0;
                 border-top: none;
-                border-right: 1px solid var(--border);
+                border-right: 2px solid var(--border);
             }
 
             .nav-item {
@@ -482,33 +308,130 @@
             margin-bottom: 0.5rem;
         }
 
-        /* PROGRESS INDICATOR */
-        .progress-text {
-            display: inline-block;
-            padding: 0.375rem 0.75rem;
-            background: var(--accent-light);
-            color: var(--accent);
-            border-radius: 6px;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            margin-top: 0.5rem;
+        /* LOCKED FEATURE */
+        .locked-feature {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
         }
 
-        /* DRIVERS */
-        .drivers {
-            display: flex;
-            gap: 0.75rem;
+        .locked-feature .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .locked-feature h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .locked-feature .progress-text {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--accent-light);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
             margin-top: 1rem;
         }
 
-        .driver-item {
-            flex: 1;
-            padding: 0.75rem;
-            background: var(--accent-light);
+        /* FEEL GOOD MOMENTS */
+        .moment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .moment-card {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
             border-radius: 8px;
-            text-align: center;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .moment-card .add-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+        }
+
+        .folder-list {
+            margin-bottom: 1.5rem;
+        }
+
+        .folder-item {
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .folder-item:hover {
+            background: var(--accent-light);
+        }
+
+        .folder-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .folder-count {
             font-size: 0.875rem;
-            color: var(--accent);
+            color: var(--text-light);
+        }
+
+        /* GAMES */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .game-card {
+            padding: 1.5rem;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .game-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .game-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .game-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .game-card .muted {
+            font-size: 0.8125rem;
         }
 
         /* SETTINGS */
@@ -528,7 +451,7 @@
             padding: 1rem;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 6px;
             margin-bottom: 0.5rem;
         }
 
@@ -538,7 +461,62 @@
             color: var(--accent);
             border-radius: 4px;
             font-size: 0.75rem;
-            font-weight: 500;
+            font-weight: 600;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 2rem;
+            height: 2rem;
         }
     </style>
 </head>
@@ -548,31 +526,18 @@
     <div id="dashboard-view" class="view active">
         <div class="container">
             <h1>Personal Seasons</h1>
-            <p class="muted">Patterns over time</p>
+            <p class="muted">Track your patterns over time</p>
 
-            <!-- NOW CARD -->
-            <div id="now-card" class="card">
-                <div class="card-title">NOW</div>
-                <div id="current-season-display"></div>
-            </div>
-
-            <!-- WEEK SNAPSHOT -->
+            <!-- STATS -->
             <div class="card">
-                <div class="card-title">THIS WEEK</div>
-                <div id="week-strip-display"></div>
-                <div id="week-overlays"></div>
+                <div class="card-title">YOUR PROGRESS</div>
+                <div id="progress-stats"></div>
             </div>
 
-            <!-- MONTH SNAPSHOT -->
+            <!-- RECENT CHECK-INS -->
             <div class="card">
-                <div class="card-title">THIS MONTH</div>
-                <div id="month-display"></div>
-            </div>
-
-            <!-- YEAR SNAPSHOT (collapsed by default) -->
-            <div class="card" style="display: none;" id="year-card">
-                <div class="card-title">THIS YEAR</div>
-                <div id="year-display"></div>
+                <div class="card-title">RECENT CHECK-INS</div>
+                <div id="recent-checkins"></div>
             </div>
         </div>
     </div>
@@ -583,23 +548,47 @@
             <p class="muted" id="checkin-date"></p>
 
             <form id="checkin-form">
-                <!-- Mood -->
+                <!-- 1. Gratitude Scale -->
                 <div class="checkin-section">
-                    <label>Mood</label>
-                    <div class="option-group mood-scale">
-                        <button type="button" class="option-btn" data-field="mood" data-value="1">1</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="2">2</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="3">3</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="4">4</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="5">5</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="6">6</button>
-                        <button type="button" class="option-btn" data-field="mood" data-value="7">7</button>
+                    <label>1. Gratitude Scale (1-10)</label>
+                    <div class="option-group gratitude-scale">
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="1">1</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="2">2</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="3">3</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="4">4</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="5">5</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="6">6</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="7">7</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="8">8</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="9">9</button>
+                        <button type="button" class="option-btn" data-field="gratitude" data-value="10">10</button>
                     </div>
                 </div>
 
-                <!-- Energy -->
+                <!-- 2. What were you grateful for? -->
                 <div class="checkin-section">
-                    <label>Energy</label>
+                    <label>2. What were you grateful for today?</label>
+                    <textarea id="grateful-field" rows="3" placeholder="What brought you gratitude today..."></textarea>
+                </div>
+
+                <!-- 3. Mood -->
+                <div class="checkin-section">
+                    <label>3. What was your mood?</label>
+                    <div class="option-group">
+                        <button type="button" class="option-btn" data-field="mood" data-value="joyful" data-score="10">Joyful</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="content" data-score="8">Content</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="calm" data-score="7">Calm</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="neutral" data-score="5">Neutral</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="restless" data-score="4">Restless</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="anxious" data-score="3">Anxious</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="frustrated" data-score="2">Frustrated</button>
+                        <button type="button" class="option-btn" data-field="mood" data-value="overwhelmed" data-score="1">Overwhelmed</button>
+                    </div>
+                </div>
+
+                <!-- 4. Energy Level -->
+                <div class="checkin-section">
+                    <label>4. What was your energy level?</label>
                     <div class="option-group">
                         <button type="button" class="option-btn" data-field="energy" data-value="low">Low</button>
                         <button type="button" class="option-btn" data-field="energy" data-value="medium">Medium</button>
@@ -607,19 +596,9 @@
                     </div>
                 </div>
 
-                <!-- Clarity -->
+                <!-- 5. Sleep Quality -->
                 <div class="checkin-section">
-                    <label>Clarity</label>
-                    <div class="option-group">
-                        <button type="button" class="option-btn" data-field="clarity" data-value="foggy">Foggy</button>
-                        <button type="button" class="option-btn" data-field="clarity" data-value="ok">Ok</button>
-                        <button type="button" class="option-btn" data-field="clarity" data-value="sharp">Sharp</button>
-                    </div>
-                </div>
-
-                <!-- Sleep Quality -->
-                <div class="checkin-section">
-                    <label>Sleep Quality</label>
+                    <label>5. How did you sleep last night?</label>
                     <div class="option-group">
                         <button type="button" class="option-btn" data-field="sleepQuality" data-value="poor">Poor</button>
                         <button type="button" class="option-btn" data-field="sleepQuality" data-value="ok">Ok</button>
@@ -627,9 +606,9 @@
                     </div>
                 </div>
 
-                <!-- Body State -->
+                <!-- 6. Body State -->
                 <div class="checkin-section">
-                    <label>Body State</label>
+                    <label>6. How are you feeling?</label>
                     <div class="option-group">
                         <button type="button" class="option-btn" data-field="bodyState" data-value="tense">Tense</button>
                         <button type="button" class="option-btn" data-field="bodyState" data-value="neutral">Neutral</button>
@@ -637,19 +616,9 @@
                     </div>
                 </div>
 
-                <!-- Movement -->
+                <!-- 7. Time Spent -->
                 <div class="checkin-section">
-                    <label>Movement</label>
-                    <div class="option-group">
-                        <button type="button" class="option-btn" data-field="movement" data-value="none">None</button>
-                        <button type="button" class="option-btn" data-field="movement" data-value="light">Light</button>
-                        <button type="button" class="option-btn" data-field="movement" data-value="intentional">Intentional</button>
-                    </div>
-                </div>
-
-                <!-- Time Spent -->
-                <div class="checkin-section">
-                    <label>Time Spent</label>
+                    <label>7. Where was most your time spent?</label>
                     <div class="option-group">
                         <button type="button" class="option-btn" data-field="timeSpent" data-value="work">Work</button>
                         <button type="button" class="option-btn" data-field="timeSpent" data-value="family">Family</button>
@@ -659,9 +628,9 @@
                     </div>
                 </div>
 
-                <!-- Social Exposure -->
+                <!-- 8. Social Exposure -->
                 <div class="checkin-section">
-                    <label>Social Exposure</label>
+                    <label>8. How did social interaction feel today?</label>
                     <div class="option-group">
                         <button type="button" class="option-btn" data-field="socialExposure" data-value="draining">Draining</button>
                         <button type="button" class="option-btn" data-field="socialExposure" data-value="neutral">Neutral</button>
@@ -669,65 +638,28 @@
                     </div>
                 </div>
 
-                <!-- Digital Load -->
-                <div class="checkin-section">
-                    <label>Digital Load</label>
-                    <div class="option-group">
-                        <button type="button" class="option-btn" data-field="digitalLoad" data-value="light">Light</button>
-                        <button type="button" class="option-btn" data-field="digitalLoad" data-value="normal">Normal</button>
-                        <button type="button" class="option-btn" data-field="digitalLoad" data-value="heavy">Heavy</button>
-                    </div>
-                </div>
-
-                <!-- Day Type -->
-                <div class="checkin-section">
-                    <label>Day Type</label>
-                    <div class="option-group">
-                        <button type="button" class="option-btn" data-field="dayType" data-value="aligned">Aligned</button>
-                        <button type="button" class="option-btn" data-field="dayType" data-value="mixed">Mixed</button>
-                        <button type="button" class="option-btn" data-field="dayType" data-value="reactive">Reactive</button>
-                    </div>
-                </div>
-
-                <!-- Emotion Tags -->
-                <div class="checkin-section">
-                    <label>Emotion Tags (max 2)</label>
-                    <div class="emotion-tags">
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="anxious">Anxious</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="calm">Calm</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="excited">Excited</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="frustrated">Frustrated</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="content">Content</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="restless">Restless</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="grateful">Grateful</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="overwhelmed">Overwhelmed</button>
-                        <button type="button" class="option-btn" data-field="emotionTags" data-value="focused">Focused</button>
-                    </div>
-                </div>
-
-                <!-- Note (optional) -->
-                <div class="checkin-section">
-                    <label>Note (optional)</label>
-                    <textarea id="note-field" maxlength="280" placeholder="Any additional context..."></textarea>
-                    <div class="char-count"><span id="char-count">0</span>/280</div>
-                </div>
-
                 <button type="submit" class="btn">Save Check-in</button>
             </form>
 
-            <div id="post-submit" style="display: none;"></div>
+            <div id="success-message" style="display: none;"></div>
         </div>
     </div>
 
-    <div id="insights-view" class="view">
+    <div id="moments-view" class="view">
         <div class="container">
-            <h2>Insights</h2>
-            <p class="muted">Deeper patterns and connections</p>
+            <h2>Feel Good Moments</h2>
+            <p class="muted">Save things that make you feel good</p>
 
-            <div class="empty-state">
-                <h3>Coming soon</h3>
-                <p>Additional analysis will appear here as you build more data.</p>
-            </div>
+            <div id="moments-content"></div>
+        </div>
+    </div>
+
+    <div id="games-view" class="view">
+        <div class="container">
+            <h2>Feel Good Times</h2>
+            <p class="muted">Mood enhancing activities</p>
+
+            <div id="games-content"></div>
         </div>
     </div>
 
@@ -765,16 +697,20 @@
     <!-- NAVIGATION -->
     <nav class="bottom-nav">
         <a href="#/dashboard" class="nav-item active" data-view="dashboard">
-            <span class="nav-icon">◐</span>
+            <span class="nav-icon">●</span>
             <span>Dashboard</span>
         </a>
         <a href="#/check-in" class="nav-item" data-view="checkin">
             <span class="nav-icon">✓</span>
             <span>Check-in</span>
         </a>
-        <a href="#/insights" class="nav-item" data-view="insights">
-            <span class="nav-icon">◈</span>
-            <span>Insights</span>
+        <a href="#/moments" class="nav-item" data-view="moments">
+            <span class="nav-icon">♥</span>
+            <span>Moments</span>
+        </a>
+        <a href="#/games" class="nav-item" data-view="games">
+            <span class="nav-icon">◆</span>
+            <span>Games</span>
         </a>
         <a href="#/settings" class="nav-item" data-view="settings">
             <span class="nav-icon">⚙</span>
@@ -782,58 +718,71 @@
         </a>
     </nav>
 
+    <!-- MODALS -->
+    <div id="folder-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Folder</h3>
+                <button class="modal-close" onclick="app.closeModal('folder-modal')">×</button>
+            </div>
+            <label style="display: block; margin-bottom: 0.5rem;">This Made Me Feel...</label>
+            <input type="text" id="folder-name" placeholder="Enter feeling (e.g., Happy, Calm, Inspired)">
+            <button class="btn" style="margin-top: 1rem;" onclick="app.createFolder()">Create Folder</button>
+        </div>
+    </div>
+
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Moment</h3>
+                <button class="modal-close" onclick="app.closeModal('upload-modal')">×</button>
+            </div>
+            <p class="muted" style="margin-bottom: 1rem;">Upload an image or save a URL</p>
+            <input type="file" id="moment-upload" accept="image/*" style="display: block; margin-bottom: 1rem;">
+            <input type="text" id="moment-url" placeholder="Or paste image URL...">
+            <button class="btn" style="margin-top: 1rem;" onclick="app.uploadMoment()">Add to Folder</button>
+        </div>
+    </div>
+
     <script type="module">
         // ============================================================
-        // DATA STORAGE - LOCAL ADAPTER
+        // DATA STORAGE
         // ============================================================
         
-        const LocalStorageAdapter = {
-            getUser() {
-                const data = localStorage.getItem('ps_user');
-                return data ? JSON.parse(data) : null;
+        const Storage = {
+            getCheckins() {
+                const data = localStorage.getItem('ps_checkins');
+                return data ? JSON.parse(data) : [];
             },
             
-            saveUser(user) {
-                localStorage.setItem('ps_user', JSON.stringify(user));
+            saveCheckins(checkins) {
+                localStorage.setItem('ps_checkins', JSON.stringify(checkins));
             },
             
-            getCheckin(dateKey) {
-                const data = localStorage.getItem(`ps_checkin_${dateKey}`);
-                return data ? JSON.parse(data) : null;
+            addCheckin(checkin) {
+                const checkins = this.getCheckins();
+                // Remove existing check-in for same date
+                const filtered = checkins.filter(c => c.date !== checkin.date);
+                filtered.push(checkin);
+                this.saveCheckins(filtered);
             },
             
-            upsertCheckin(checkin) {
-                const dateKey = checkin.date;
-                localStorage.setItem(`ps_checkin_${dateKey}`, JSON.stringify(checkin));
+            getFolders() {
+                const data = localStorage.getItem('ps_folders');
+                return data ? JSON.parse(data) : [];
             },
             
-            listCheckins(range) {
-                const checkins = [];
-                for (let i = 0; i < localStorage.length; i++) {
-                    const key = localStorage.key(i);
-                    if (key.startsWith('ps_checkin_')) {
-                        const data = JSON.parse(localStorage.getItem(key));
-                        
-                        // Filter by range if provided
-                        if (range) {
-                            const date = new Date(data.date);
-                            if (range.start && date < range.start) continue;
-                            if (range.end && date > range.end) continue;
-                        }
-                        
-                        checkins.push(data);
-                    }
-                }
-                return checkins.sort((a, b) => new Date(a.date) - new Date(b.date));
+            saveFolders(folders) {
+                localStorage.setItem('ps_folders', JSON.stringify(folders));
             },
             
-            getWeek(weekKey) {
-                const data = localStorage.getItem(`ps_week_${weekKey}`);
-                return data ? JSON.parse(data) : null;
+            getMoments() {
+                const data = localStorage.getItem('ps_moments');
+                return data ? JSON.parse(data) : [];
             },
             
-            upsertWeek(weekSummary) {
-                localStorage.setItem(`ps_week_${weekSummary.weekKey}`, JSON.stringify(weekSummary));
+            saveMoments(moments) {
+                localStorage.setItem('ps_moments', JSON.stringify(moments));
             }
         };
 
@@ -853,258 +802,24 @@
                     month: 'long', 
                     day: 'numeric' 
                 });
-            },
-            
-            getWeekKey(date) {
-                const year = date.getFullYear();
-                const week = this.getWeekNumber(date);
-                return `${year}-W${String(week).padStart(2, '0')}`;
-            },
-            
-            getWeekNumber(date) {
-                const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-                const dayNum = d.getUTCDay() || 7;
-                d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-                const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-                return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-            },
-            
-            getWeekStart(date) {
-                const d = new Date(date);
-                const day = d.getDay();
-                const diff = d.getDate() - day;
-                return new Date(d.setDate(diff));
-            },
-            
-            getWeekDates(weekStart) {
-                const dates = [];
-                for (let i = 0; i < 7; i++) {
-                    const date = new Date(weekStart);
-                    date.setDate(weekStart.getDate() + i);
-                    dates.push(date);
-                }
-                return dates;
-            },
-            
-            getMonthStart(date) {
-                return new Date(date.getFullYear(), date.getMonth(), 1);
-            },
-            
-            getMonthEnd(date) {
-                return new Date(date.getFullYear(), date.getMonth() + 1, 0);
             }
         };
 
         // ============================================================
-        // SEASON CALCULATION ENGINE
-        // ============================================================
-        
-        const SeasonEngine = {
-            calculateSeason(checkins, weekKey) {
-                if (checkins.length < 5) {
-                    return {
-                        weekKey,
-                        season: 'neutral',
-                        confidence: 0,
-                        drivers: [],
-                        computedAt: new Date().toISOString()
-                    };
-                }
-                
-                // Calculate scores for each season
-                const scores = {
-                    growth: this.scoreGrowth(checkins),
-                    momentum: this.scoreMomentum(checkins),
-                    overload: this.scoreOverload(checkins),
-                    stagnation: this.scoreStagnation(checkins),
-                    recovery: this.scoreRecovery(checkins),
-                    reflection: this.scoreReflection(checkins)
-                };
-                
-                // Find highest score
-                let maxSeason = 'neutral';
-                let maxScore = 0;
-                
-                for (const [season, score] of Object.entries(scores)) {
-                    if (score > maxScore) {
-                        maxScore = score;
-                        maxSeason = season;
-                    }
-                }
-                
-                // Calculate confidence (0-1)
-                const confidence = Math.min(maxScore / 10, 1);
-                
-                // Identify top drivers
-                const drivers = this.identifyDrivers(checkins, maxSeason);
-                
-                return {
-                    weekKey,
-                    season: maxSeason,
-                    confidence,
-                    drivers,
-                    computedAt: new Date().toISOString()
-                };
-            },
-            
-            scoreGrowth(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.clarity === 'sharp') score += 2;
-                    if (c.dayType === 'aligned') score += 2;
-                    if (c.mood >= 5) score += 1;
-                    if (c.energy === 'high') score += 1;
-                });
-                return score;
-            },
-            
-            scoreMomentum(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.energy === 'high') score += 2;
-                    if (c.clarity === 'sharp' || c.clarity === 'ok') score += 1;
-                    if (c.movement === 'intentional') score += 1;
-                    if (c.digitalLoad === 'heavy') score += 1; // Momentum often includes high digital
-                });
-                return score;
-            },
-            
-            scoreOverload(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.clarity === 'foggy') score += 2;
-                    if (c.dayType === 'reactive') score += 2;
-                    if (c.digitalLoad === 'heavy') score += 1;
-                    if (c.socialExposure === 'draining') score += 1;
-                    if (c.bodyState === 'tense') score += 1;
-                });
-                return score;
-            },
-            
-            scoreStagnation(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.energy === 'low') score += 2;
-                    if (c.movement === 'none') score += 2;
-                    if (c.mood <= 3) score += 1;
-                    if (c.clarity === 'foggy') score += 1;
-                });
-                return score;
-            },
-            
-            scoreRecovery(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.sleepQuality === 'good') score += 2;
-                    if (c.energy === 'low' || c.energy === 'medium') score += 1;
-                    if (c.bodyState === 'relaxed') score += 2;
-                    if (c.timeSpent === 'recovery' || c.timeSpent === 'alone') score += 1;
-                    if (c.digitalLoad === 'light') score += 1;
-                });
-                return score;
-            },
-            
-            scoreReflection(checkins) {
-                let score = 0;
-                checkins.forEach(c => {
-                    if (c.clarity === 'sharp') score += 2;
-                    if (c.note && c.note.length > 50) score += 2;
-                    if (c.timeSpent === 'alone') score += 1;
-                    if (c.dayType === 'aligned') score += 1;
-                    if (c.mood >= 4 && c.mood <= 6) score += 1; // Neutral-positive mood
-                });
-                return score;
-            },
-            
-            identifyDrivers(checkins, season) {
-                const drivers = new Map();
-                
-                checkins.forEach(c => {
-                    // Track prominent patterns
-                    if (c.energy === 'high') drivers.set('high energy', (drivers.get('high energy') || 0) + 1);
-                    if (c.energy === 'low') drivers.set('low energy', (drivers.get('low energy') || 0) + 1);
-                    if (c.clarity === 'sharp') drivers.set('mental clarity', (drivers.get('mental clarity') || 0) + 1);
-                    if (c.clarity === 'foggy') drivers.set('mental fog', (drivers.get('mental fog') || 0) + 1);
-                    if (c.sleepQuality === 'good') drivers.set('quality sleep', (drivers.get('quality sleep') || 0) + 1);
-                    if (c.sleepQuality === 'poor') drivers.set('poor sleep', (drivers.get('poor sleep') || 0) + 1);
-                    if (c.digitalLoad === 'heavy') drivers.set('heavy digital', (drivers.get('heavy digital') || 0) + 1);
-                    if (c.socialExposure === 'draining') drivers.set('draining social', (drivers.get('draining social') || 0) + 1);
-                    if (c.dayType === 'reactive') drivers.set('reactive mode', (drivers.get('reactive mode') || 0) + 1);
-                    if (c.dayType === 'aligned') drivers.set('intentional days', (drivers.get('intentional days') || 0) + 1);
-                });
-                
-                // Return top 2
-                return Array.from(drivers.entries())
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 2)
-                    .map(([driver]) => driver);
-            }
-        };
-
-        // ============================================================
-        // WEEK-1 PROGRESSION
-        // ============================================================
-        
-        const WeekProgression = {
-            getPostSubmitMessage(dayNumber) {
-                const messages = {
-                    1: "Baseline set. This is your reference point—not a verdict.",
-                    2: "One comparison unlocked. Today's state differs from yesterday.",
-                    3: "A third data point adds texture. Patterns need shape before meaning.",
-                    4: "Context matters more than mood. Environment signals are now included.",
-                    5: "A week is starting to form. Early tendencies are becoming visible.",
-                    6: "Almost enough data to name this week. Tomorrow completes the picture.",
-                    7: "Week one complete. This is an early read—not a conclusion."
-                };
-                
-                return messages[dayNumber] || null;
-            },
-            
-            shouldShowOverlay(dayNumber, overlayType) {
-                const overlays = {
-                    energy: 2,
-                    clarity: 3,
-                    context: 4,
-                    season: 7
-                };
-                
-                return dayNumber >= overlays[overlayType];
-            }
-        };
-
-        // ============================================================
-        // APPLICATION STATE & LOGIC
+        // APPLICATION
         // ============================================================
         
         const app = {
-            storage: LocalStorageAdapter,
             currentView: 'dashboard',
             checkinData: {},
+            currentFolder: null,
             
             init() {
-                this.initUser();
                 this.setupRouter();
                 this.setupNavigation();
                 this.setupCheckinForm();
                 this.setupImport();
                 this.render();
-            },
-            
-            initUser() {
-                let user = this.storage.getUser();
-                if (!user) {
-                    user = {
-                        id: this.generateId(),
-                        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-                        settings: {},
-                        createdAt: new Date().toISOString()
-                    };
-                    this.storage.saveUser(user);
-                }
-            },
-            
-            generateId() {
-                return 'u_' + Math.random().toString(36).substr(2, 9);
             },
             
             setupRouter() {
@@ -1118,16 +833,13 @@
             },
             
             navigateTo(view) {
-                // Hide all views
                 document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
                 
-                // Show target view
                 const targetView = document.getElementById(`${view}-view`);
                 if (targetView) {
                     targetView.classList.add('active');
                     this.currentView = view;
                     
-                    // Update nav active state
                     document.querySelectorAll('.nav-item').forEach(item => {
                         item.classList.remove('active');
                         if (item.dataset.view === view) {
@@ -1135,11 +847,14 @@
                         }
                     });
                     
-                    // Render view-specific content
                     if (view === 'dashboard') {
                         this.renderDashboard();
                     } else if (view === 'checkin') {
                         this.renderCheckinForm();
+                    } else if (view === 'moments') {
+                        this.renderMoments();
+                    } else if (view === 'games') {
+                        this.renderGames();
                     }
                 }
             },
@@ -1161,40 +876,24 @@
                         e.preventDefault();
                         const field = btn.dataset.field;
                         const value = btn.dataset.value;
+                        const score = btn.dataset.score;
                         
-                        // Handle emotion tags (multi-select, max 2)
-                        if (field === 'emotionTags') {
-                            if (btn.classList.contains('selected')) {
-                                btn.classList.remove('selected');
-                                const index = this.checkinData.emotionTags.indexOf(value);
-                                if (index > -1) {
-                                    this.checkinData.emotionTags.splice(index, 1);
-                                }
-                            } else {
-                                if (!this.checkinData.emotionTags) this.checkinData.emotionTags = [];
-                                if (this.checkinData.emotionTags.length < 2) {
-                                    this.checkinData.emotionTags.push(value);
-                                    btn.classList.add('selected');
-                                }
-                            }
-                        } else {
-                            // Single select - clear others
-                            document.querySelectorAll(`[data-field="${field}"]`).forEach(b => {
-                                b.classList.remove('selected');
-                            });
-                            btn.classList.add('selected');
-                            this.checkinData[field] = value;
+                        // Single select - clear others
+                        document.querySelectorAll(`[data-field="${field}"]`).forEach(b => {
+                            b.classList.remove('selected');
+                        });
+                        btn.classList.add('selected');
+                        
+                        this.checkinData[field] = value;
+                        if (score) {
+                            this.checkinData[`${field}Score`] = parseInt(score);
                         }
                     });
                 });
                 
-                // Note field
-                const noteField = document.getElementById('note-field');
-                const charCount = document.getElementById('char-count');
-                
-                noteField.addEventListener('input', () => {
-                    charCount.textContent = noteField.value.length;
-                    this.checkinData.note = noteField.value;
+                // Grateful field
+                document.getElementById('grateful-field').addEventListener('input', (e) => {
+                    this.checkinData.gratefulFor = e.target.value;
                 });
                 
                 // Form submit
@@ -1210,287 +909,274 @@
                 
                 document.getElementById('checkin-date').textContent = DateUtils.formatDateLong(today);
                 
-                // Load existing check-in if available
-                const existing = this.storage.getCheckin(dateKey);
+                // Check if already completed today
+                const checkins = Storage.getCheckins();
+                const existing = checkins.find(c => c.date === dateKey);
                 
                 if (existing) {
                     this.checkinData = { ...existing };
                     this.populateForm(existing);
                 } else {
-                    this.checkinData = {
-                        date: dateKey,
-                        emotionTags: []
-                    };
+                    this.checkinData = { date: dateKey };
                     this.clearForm();
                 }
                 
-                // Hide post-submit message
-                document.getElementById('post-submit').style.display = 'none';
+                document.getElementById('success-message').style.display = 'none';
             },
             
             populateForm(data) {
-                // Clear all selections first
                 this.clearForm();
                 
-                // Populate single-select fields
                 Object.keys(data).forEach(field => {
-                    if (field !== 'emotionTags' && field !== 'note' && field !== 'date' && field !== 'createdAt' && field !== 'updatedAt') {
+                    if (field === 'gratefulFor') {
+                        document.getElementById('grateful-field').value = data[field] || '';
+                    } else if (field !== 'date' && field !== 'createdAt' && !field.endsWith('Score')) {
                         const btn = document.querySelector(`[data-field="${field}"][data-value="${data[field]}"]`);
                         if (btn) btn.classList.add('selected');
                     }
                 });
-                
-                // Populate emotion tags
-                if (data.emotionTags) {
-                    data.emotionTags.forEach(tag => {
-                        const btn = document.querySelector(`[data-field="emotionTags"][data-value="${tag}"]`);
-                        if (btn) btn.classList.add('selected');
-                    });
-                }
-                
-                // Populate note
-                if (data.note) {
-                    document.getElementById('note-field').value = data.note;
-                    document.getElementById('char-count').textContent = data.note.length;
-                }
             },
             
             clearForm() {
                 document.querySelectorAll('.option-btn').forEach(btn => {
                     btn.classList.remove('selected');
                 });
-                document.getElementById('note-field').value = '';
-                document.getElementById('char-count').textContent = '0';
+                document.getElementById('grateful-field').value = '';
             },
             
             saveCheckin() {
-                const now = new Date().toISOString();
-                const isNew = !this.checkinData.createdAt;
+                // Validate required fields
+                const required = ['gratitude', 'mood', 'energy', 'sleepQuality', 'bodyState', 'timeSpent', 'socialExposure'];
+                const missing = required.filter(f => !this.checkinData[f]);
                 
+                if (missing.length > 0) {
+                    alert('Please complete all required fields');
+                    return;
+                }
+                
+                const now = new Date().toISOString();
                 const checkin = {
                     ...this.checkinData,
-                    mood: parseInt(this.checkinData.mood) || 4,
+                    gratitude: parseInt(this.checkinData.gratitude) || 1,
                     createdAt: this.checkinData.createdAt || now,
                     updatedAt: now
                 };
                 
-                this.storage.upsertCheckin(checkin);
+                Storage.addCheckin(checkin);
                 
-                // Recompute week
-                this.recomputeWeek(new Date(checkin.date));
+                // Show success
+                const checkins = Storage.getCheckins();
+                const count = checkins.length;
                 
-                // Show post-submit message if Week 1
-                if (isNew) {
-                    this.showPostSubmitMessage(checkin.date);
+                let message = '<div class="success-message"><strong>Check-in saved!</strong></div>';
+                
+                // Check for unlocks
+                if (count === 7) {
+                    message = '<div class="success-message"><strong>✨ Check-in saved!</strong><br>You\'ve unlocked <strong>Feel Good Moments</strong>!</div>';
+                } else if (count === 14) {
+                    message = '<div class="success-message"><strong>✨ Check-in saved!</strong><br>You\'ve unlocked <strong>Feel Good Times</strong>!</div>';
                 }
                 
-                // Navigate to dashboard
+                document.getElementById('success-message').innerHTML = message;
+                document.getElementById('success-message').style.display = 'block';
+                
                 setTimeout(() => {
                     window.location.hash = '#/dashboard';
                 }, 2000);
             },
             
-            showPostSubmitMessage(dateKey) {
-                const totalCheckins = this.storage.listCheckins().length;
-                const message = WeekProgression.getPostSubmitMessage(totalCheckins);
-                
-                if (message) {
-                    const container = document.getElementById('post-submit');
-                    container.innerHTML = `<div class="post-submit-message">${message}</div>`;
-                    container.style.display = 'block';
-                    
-                    // Scroll to message
-                    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-            },
-            
-            recomputeWeek(date) {
-                const weekStart = DateUtils.getWeekStart(date);
-                const weekKey = DateUtils.getWeekKey(weekStart);
-                const weekDates = DateUtils.getWeekDates(weekStart);
-                
-                // Get all check-ins for this week
-                const checkins = weekDates
-                    .map(d => this.storage.getCheckin(DateUtils.formatDate(d)))
-                    .filter(c => c !== null);
-                
-                if (checkins.length > 0) {
-                    const weekSummary = SeasonEngine.calculateSeason(checkins, weekKey);
-                    this.storage.upsertWeek(weekSummary);
-                }
-            },
-            
             renderDashboard() {
-                this.renderNowCard();
-                this.renderWeekSnapshot();
-                this.renderMonthSnapshot();
-            },
-            
-            renderNowCard() {
-                const container = document.getElementById('current-season-display');
-                const today = new Date();
-                const weekStart = DateUtils.getWeekStart(today);
-                const weekKey = DateUtils.getWeekKey(weekStart);
-                const weekSummary = this.storage.getWeek(weekKey);
+                const checkins = Storage.getCheckins();
+                const count = checkins.length;
                 
-                const totalCheckins = this.storage.listCheckins().length;
+                // Progress stats
+                let statsHtml = `
+                    <div class="stat-row">
+                        <span class="stat-label">Total Check-ins</span>
+                        <span class="stat-value">${count}</span>
+                    </div>
+                `;
                 
-                let html = '';
-                
-                if (totalCheckins === 0) {
-                    html = `
-                        <div class="empty-state">
-                            <h3>No data yet</h3>
-                            <p>Complete your first check-in to begin tracking patterns.</p>
+                if (count >= 7) {
+                    statsHtml += `
+                        <div class="stat-row">
+                            <span class="stat-label">Feel Good Moments</span>
+                            <span class="stat-value">Unlocked ✓</span>
                         </div>
                     `;
-                } else if (totalCheckins < 7) {
-                    // Week 1 progression
-                    html = `
-                        <div class="season-badge calibration">Calibration</div>
-                        <p class="muted">Building baseline data</p>
-                        <div class="progress-text">Day ${totalCheckins} of 7</div>
+                }
+                
+                if (count >= 14) {
+                    statsHtml += `
+                        <div class="stat-row">
+                            <span class="stat-label">Feel Good Times</span>
+                            <span class="stat-value">Unlocked ✓</span>
+                        </div>
                     `;
-                } else if (!weekSummary || weekSummary.season === 'neutral') {
-                    html = `
-                        <div class="season-badge pending">Pending</div>
-                        <p class="muted">Collecting more data for this week</p>
+                }
+                
+                if (count < 7) {
+                    statsHtml += `
+                        <div class="stat-row">
+                            <span class="stat-label">Until Feel Good Moments</span>
+                            <span class="stat-value">${7 - count} more</span>
+                        </div>
                     `;
+                } else if (count < 14) {
+                    statsHtml += `
+                        <div class="stat-row">
+                            <span class="stat-label">Until Feel Good Times</span>
+                            <span class="stat-value">${14 - count} more</span>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('progress-stats').innerHTML = statsHtml;
+                
+                // Recent check-ins
+                let recentsHtml = '';
+                
+                if (count === 0) {
+                    recentsHtml = '<p class="muted">No check-ins yet. Start your first one!</p>';
                 } else {
-                    const daysInSeason = this.getDaysInCurrentSeason();
-                    const interpretation = this.getSeasonInterpretation(weekSummary.season);
-                    
-                    html = `
-                        <div class="season-badge ${weekSummary.season}">${weekSummary.season}</div>
-                        <p class="muted">Day ${daysInSeason} in this season</p>
-                        <p style="margin-top: 1rem;">${interpretation}</p>
-                        ${weekSummary.drivers.length > 0 ? `
-                            <div class="drivers">
-                                ${weekSummary.drivers.map(d => `<div class="driver-item">${d}</div>`).join('')}
+                    const recent = checkins.slice(-7).reverse();
+                    recentsHtml = recent.map(c => {
+                        const date = new Date(c.date);
+                        return `
+                            <div class="stat-row">
+                                <span class="stat-label">${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                                <span class="stat-value">Gratitude: ${c.gratitude}/10 • ${c.mood}</span>
                             </div>
-                        ` : ''}
+                        `;
+                    }).join('');
+                }
+                
+                document.getElementById('recent-checkins').innerHTML = recentsHtml;
+            },
+            
+            renderMoments() {
+                const container = document.getElementById('moments-content');
+                const checkins = Storage.getCheckins();
+                
+                if (checkins.length < 7) {
+                    container.innerHTML = `
+                        <div class="locked-feature">
+                            <div class="lock-icon">🔒</div>
+                            <h3>Feel Good Moments</h3>
+                            <p class="muted">Complete ${7 - checkins.length} more check-ins to unlock this feature</p>
+                            <div class="progress-text">${checkins.length} / 7 check-ins</div>
+                        </div>
                     `;
+                    return;
+                }
+                
+                const folders = Storage.getFolders();
+                
+                let html = '<button class="btn btn-secondary" onclick="app.openModal(\'folder-modal\')">+ Create New Folder</button>';
+                
+                if (folders.length > 0) {
+                    html += '<div class="folder-list" style="margin-top: 1.5rem;">';
+                    folders.forEach((folder, idx) => {
+                        const moments = Storage.getMoments().filter(m => m.folderId === folder.id);
+                        html += `
+                            <div class="folder-item" onclick="app.openFolder(${idx})">
+                                <h4>This Made Me Feel ${folder.name}</h4>
+                                <div class="folder-count">${moments.length} moments</div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                } else {
+                    html += '<div class="empty-state"><p>Create your first folder to start saving moments</p></div>';
                 }
                 
                 container.innerHTML = html;
             },
             
-            getDaysInCurrentSeason() {
-                const today = new Date();
-                const weekStart = DateUtils.getWeekStart(today);
-                const daysSinceWeekStart = Math.floor((today - weekStart) / (1000 * 60 * 60 * 24));
-                return daysSinceWeekStart + 1;
-            },
-            
-            getSeasonInterpretation(season) {
-                const interpretations = {
-                    growth: "Clarity and alignment are forming a foundation.",
-                    momentum: "Energy is high. Direction matters now.",
-                    overload: "Systems are strained. Simplification may help.",
-                    stagnation: "Movement is minimal. Small shifts create openings.",
-                    recovery: "Rest is productive work. This phase has value.",
-                    reflection: "Patterns are becoming visible from distance."
-                };
-                return interpretations[season] || "Observing patterns as they develop.";
-            },
-            
-            renderWeekSnapshot() {
-                const today = new Date();
-                const weekStart = DateUtils.getWeekStart(today);
-                const weekDates = DateUtils.getWeekDates(weekStart);
-                const totalCheckins = this.storage.listCheckins().length;
+            renderGames() {
+                const container = document.getElementById('games-content');
+                const checkins = Storage.getCheckins();
                 
-                // Week strip
-                let stripHtml = '<div class="week-strip">';
-                weekDates.forEach((date, i) => {
-                    const dateKey = DateUtils.formatDate(date);
-                    const checkin = this.storage.getCheckin(dateKey);
-                    const dayLabel = ['S', 'M', 'T', 'W', 'T', 'F', 'S'][i];
-                    
-                    if (checkin) {
-                        stripHtml += `<div class="day-segment filled" data-day="${dayLabel}"></div>`;
-                    } else {
-                        stripHtml += `<div class="day-segment"></div>`;
-                    }
-                });
-                stripHtml += '</div>';
-                
-                // Mood band
-                let moodHtml = '<div class="mood-band">';
-                weekDates.forEach(date => {
-                    const dateKey = DateUtils.formatDate(date);
-                    const checkin = this.storage.getCheckin(dateKey);
-                    
-                    if (checkin && checkin.mood) {
-                        const height = (checkin.mood / 7) * 100;
-                        moodHtml += `<div class="mood-bar filled" style="height: ${height}%"></div>`;
-                    } else {
-                        moodHtml += `<div class="mood-bar"></div>`;
-                    }
-                });
-                moodHtml += '</div>';
-                
-                // Overlays (progressive)
-                let overlaysHtml = '';
-                if (WeekProgression.shouldShowOverlay(totalCheckins, 'energy')) {
-                    overlaysHtml += '<div class="overlays">';
-                    
-                    if (totalCheckins >= 2) {
-                        overlaysHtml += '<div class="overlay-item"><div class="overlay-dot" style="background: var(--momentum);"></div>Energy</div>';
-                    }
-                    
-                    if (totalCheckins >= 3) {
-                        overlaysHtml += '<div class="overlay-item"><div class="overlay-dot" style="background: var(--reflection);"></div>Clarity</div>';
-                    }
-                    
-                    if (totalCheckins >= 4) {
-                        overlaysHtml += '<div class="overlay-item"><div class="overlay-dot" style="background: var(--recovery);"></div>Sleep</div>';
-                    }
-                    
-                    overlaysHtml += '</div>';
-                }
-                
-                document.getElementById('week-strip-display').innerHTML = stripHtml + moodHtml;
-                document.getElementById('week-overlays').innerHTML = overlaysHtml;
-            },
-            
-            renderMonthSnapshot() {
-                const container = document.getElementById('month-display');
-                const today = new Date();
-                const monthStart = DateUtils.getMonthStart(today);
-                const monthEnd = DateUtils.getMonthEnd(today);
-                
-                // Get all check-ins for the month
-                const checkins = this.storage.listCheckins({
-                    start: monthStart,
-                    end: monthEnd
-                });
-                
-                if (checkins.length === 0) {
-                    container.innerHTML = '<p class="muted">No data for this month yet.</p>';
+                if (checkins.length < 14) {
+                    container.innerHTML = `
+                        <div class="locked-feature">
+                            <div class="lock-icon">🔒</div>
+                            <h3>Feel Good Times</h3>
+                            <p class="muted">Complete ${14 - checkins.length} more check-ins to unlock this feature</p>
+                            <div class="progress-text">${checkins.length} / 14 check-ins</div>
+                        </div>
+                    `;
                     return;
                 }
                 
-                // Stats
-                const statsHtml = `
-                    <div class="stat-row">
-                        <span class="stat-label">Days tracked</span>
-                        <span class="stat-value">${checkins.length}</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-label">Completion</span>
-                        <span class="stat-value">${Math.round((checkins.length / today.getDate()) * 100)}%</span>
-                    </div>
-                `;
+                const games = [
+                    { name: 'Breathing Exercise', icon: '🫁', desc: 'Calm your mind' },
+                    { name: 'Memory Match', icon: '🎴', desc: 'Relaxing puzzle' },
+                    { name: 'Zen Garden', icon: '🪨', desc: 'Meditative creation' },
+                    { name: 'Color Flow', icon: '🎨', desc: 'Soothing patterns' }
+                ];
                 
-                container.innerHTML = statsHtml;
+                let html = '<div class="game-grid">';
+                games.forEach(game => {
+                    html += `
+                        <div class="game-card">
+                            <div class="game-icon">${game.icon}</div>
+                            <h4>${game.name}</h4>
+                            <p class="muted">${game.desc}</p>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                container.innerHTML = html;
+            },
+            
+            openModal(modalId) {
+                document.getElementById(modalId).classList.add('active');
+            },
+            
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            },
+            
+            createFolder() {
+                const name = document.getElementById('folder-name').value.trim();
+                if (!name) {
+                    alert('Please enter a feeling name');
+                    return;
+                }
+                
+                const folders = Storage.getFolders();
+                folders.push({
+                    id: Date.now().toString(),
+                    name: name,
+                    createdAt: new Date().toISOString()
+                });
+                Storage.saveFolders(folders);
+                
+                this.closeModal('folder-modal');
+                document.getElementById('folder-name').value = '';
+                this.renderMoments();
+            },
+            
+            openFolder(folderIdx) {
+                const folders = Storage.getFolders();
+                this.currentFolder = folders[folderIdx];
+                // TODO: Show folder contents view
+                alert('Folder view coming soon - will show grid of saved moments');
+            },
+            
+            uploadMoment() {
+                // TODO: Handle file upload and URL
+                alert('Upload functionality coming soon');
+                this.closeModal('upload-modal');
             },
             
             exportData() {
                 const data = {
-                    user: this.storage.getUser(),
-                    checkins: this.storage.listCheckins(),
-                    weeks: this.getAllWeeks(),
+                    checkins: Storage.getCheckins(),
+                    folders: Storage.getFolders(),
+                    moments: Storage.getMoments(),
                     exportedAt: new Date().toISOString()
                 };
                 
@@ -1503,17 +1189,6 @@
                 URL.revokeObjectURL(url);
             },
             
-            getAllWeeks() {
-                const weeks = [];
-                for (let i = 0; i < localStorage.length; i++) {
-                    const key = localStorage.key(i);
-                    if (key.startsWith('ps_week_')) {
-                        weeks.push(JSON.parse(localStorage.getItem(key)));
-                    }
-                }
-                return weeks;
-            },
-            
             setupImport() {
                 document.getElementById('import-file').addEventListener('change', (e) => {
                     const file = e.target.files[0];
@@ -1524,16 +1199,9 @@
                         try {
                             const data = JSON.parse(event.target.result);
                             
-                            // Validate
-                            if (!data.checkins || !Array.isArray(data.checkins)) {
-                                alert('Invalid data format');
-                                return;
-                            }
-                            
-                            // Import
-                            if (data.user) this.storage.saveUser(data.user);
-                            data.checkins.forEach(c => this.storage.upsertCheckin(c));
-                            if (data.weeks) data.weeks.forEach(w => this.storage.upsertWeek(w));
+                            if (data.checkins) Storage.saveCheckins(data.checkins);
+                            if (data.folders) Storage.saveFolders(data.folders);
+                            if (data.moments) Storage.saveMoments(data.moments);
                             
                             alert('Data imported successfully');
                             this.render();
@@ -1546,22 +1214,15 @@
             },
             
             clearData() {
-                if (!confirm('Are you sure? This will delete all your check-ins and cannot be undone.')) {
+                if (!confirm('Are you sure? This will delete all your data and cannot be undone.')) {
                     return;
                 }
                 
-                // Clear all app data
-                const keys = [];
-                for (let i = 0; i < localStorage.length; i++) {
-                    const key = localStorage.key(i);
-                    if (key.startsWith('ps_')) {
-                        keys.push(key);
-                    }
-                }
-                keys.forEach(key => localStorage.removeItem(key));
+                localStorage.removeItem('ps_checkins');
+                localStorage.removeItem('ps_folders');
+                localStorage.removeItem('ps_moments');
                 
                 alert('All data cleared');
-                this.initUser();
                 this.render();
             },
             
@@ -1572,10 +1233,8 @@
             }
         };
 
-        // Initialize app
+        // Initialize
         app.init();
-
-        // Make app available globally for button onclick handlers
         window.app = app;
     </script>
 </body>
